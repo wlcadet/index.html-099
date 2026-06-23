@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Hub Assignment</title>
+
+<style>
+body{
+    font-family: Arial;
+    background-color: lightblue;
+    margin:0;
+    padding:0;
+}
+
+h1{
+    text-align:center;
+}
+
+form{
+    width:40%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border:1px solid black;
+}
+
+label{
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:8px;
+    margin:10px 0;
+}
+
+button{
+    background-color:navy;
+    color:white;
+    padding:10px;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body onload="welcomeMessage()">
+
+<h1>Gaming Hub Registration Form</h1>
+
+<p style="text-align:center;">
+Name: Risper Meki <br>
+Admission Number: 26-0479
+</p>
+
+<!-- FORM -->
+<form onsubmit="return validateForm()">
+
+<label>Name</label>
+<input type="text" id="name">
+
+<label>Email</label>
+<input type="text" id="email">
+
+<label>Phone Number</label>
+<input type="text" id="phone">
+
+<label>Gender</label>
+<select id="gender">
+    <option value="">Select Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+</select>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<script>
+
+// Welcome popup
+function welcomeMessage(){
+    alert("Welcome to Gaming Hub Assignment");
+}
+
+// Form validation
+function validateForm(){
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let gender = document.getElementById("gender").value;
+
+    // Email validation rule
+    if(!email.includes("@") || !email.includes(".")){
+        alert("Invalid email format! Example: stacey20@gmail.com");
+        return false;
+    }
+
+    // Empty field check
+    if(name === "" || email === "" || phone === "" || gender === ""){
+        alert("Please fill all fields");
+        return false;
+    }
+
+    alert(
+        "Form Submitted Successfully\n\n" +
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Phone: " + phone + "\n" +
+        "Gender: " + gender
+    );
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
